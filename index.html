@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PrimeCare Health – Your Health, Our Priority</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --navy:    #0a2540;
+  --blue:    #1a6fce;
+  --sky:     #3b9edd;
+  --teal:    #0db8be;
+  --light:   #e8f4fd;
+  --pale:    #f4f8fc;
+  --white:   #ffffff;
+  --gray:    #6b7a8f;
+  --border:  #d5e5f5;
+  --text:    #1e2d3d;
+  --red:     #e03e3e;
+  --shadow:  0 4px 24px rgba(10,37,64,.10);
+  --shadow2: 0 12px 40px rgba(10,37,64,.15);
+  --radius:  14px;
+  --font-h:  'Playfair Display', Georgia, serif;
+  --font-b:  'DM Sans', system-ui, sans-serif;
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-b);color:var(--text);background:var(--white);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,textarea,select{font-family:inherit}
+
+/* ===== UTILITY ===== */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-pad{padding:90px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--light);color:var(--blue);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:16px}
+.badge i{font-size:.72rem}
+.section-title{font-family:var(--font-h);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:12px}
+.section-sub{color:var(--gray);font-size:1.05rem;line-height:1.7;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-size:.95rem;font-weight:600;transition:var(--transition);white-space:nowrap}
+.btn-primary{background:var(--blue);color:var(--white);box-shadow:0 4px 18px rgba(26,111,206,.30)}
+.btn-primary:hover{background:#155fbe;transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,111,206,.40)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--border)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn-red{background:var(--red);color:var(--white);box-shadow:0 4px 18px rgba(224,62,62,.30)}
+.btn-red:hover{background:#c43333;transform:translateY(-2px)}
+.btn-white{background:var(--white);color:var(--blue)}
+.btn-white:hover{background:var(--light)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+
+/* ===== NAVBAR ===== */
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:var(--transition)}
+#navbar.scrolled{box-shadow:var(--shadow)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem}
+.logo-text{font-family:var(--font-h);font-weight:700;font-size:1.2rem;color:var(--navy)}
+.logo-text span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{padding:8px 14px;border-radius:8px;font-size:.9rem;font-weight:500;color:var(--gray);transition:var(--transition)}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:var(--light)}
+.nav-emergency{display:flex;align-items:center;gap:10px}
+.nav-emergency .btn{padding:10px 20px;font-size:.87rem}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:var(--transition)}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;width:100%;background:#fff;border-bottom:1px solid var(--border);padding:16px 24px 24px;z-index:999;box-shadow:var(--shadow2)}
+.mobile-menu a{display:block;padding:12px 0;border-bottom:1px solid var(--border);font-weight:500;color:var(--text)}
+.mobile-menu.open{display:block}
+
+/* ===== HERO ===== */
+#hero{padding-top:72px;min-height:100vh;display:flex;align-items:center;background:linear-gradient(150deg,#e8f4fd 0%,#f4f8fc 50%,#e0f0f8 100%);position:relative;overflow:hidden}
+.hero-bg-decor{position:absolute;border-radius:50%;opacity:.06}
+.hero-bg-decor-1{width:600px;height:600px;background:var(--blue);top:-200px;right:-100px}
+.hero-bg-decor-2{width:400px;height:400px;background:var(--teal);bottom:-100px;left:-80px}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-content{animation:fadeUp .8s ease both}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:8px 16px;font-size:.82rem;font-weight:600;color:var(--blue);margin-bottom:20px;box-shadow:var(--shadow)}
+.hero-tag .dot{width:8px;height:8px;background:var(--teal);border-radius:50%;animation:pulse 1.8s infinite}
+.hero-title{font-family:var(--font-h);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;color:var(--navy);line-height:1.15;margin-bottom:20px}
+.hero-title span{color:var(--blue);position:relative}
+.hero-title span::after{content:'';position:absolute;left:0;bottom:2px;width:100%;height:4px;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:2px;opacity:.4}
+.hero-desc{color:var(--gray);font-size:1.08rem;line-height:1.8;margin-bottom:32px;max-width:480px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.hero-stats{display:flex;gap:32px}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--font-h);font-size:1.8rem;font-weight:700;color:var(--navy)}
+.stat-num span{color:var(--blue)}
+.stat-label{font-size:.8rem;color:var(--gray);font-weight:500}
+.hero-visual{position:relative;animation:fadeRight .9s .2s ease both}
+.hero-img-wrap{border-radius:24px;overflow:hidden;box-shadow:var(--shadow2);position:relative;background:linear-gradient(135deg,var(--blue),var(--teal));height:480px;display:flex;align-items:center;justify-content:center}
+.hero-img-placeholder{color:rgba(255,255,255,.15);font-size:10rem}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.hero-card{position:absolute;background:var(--white);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow2);display:flex;align-items:center;gap:12px}
+.hero-card.card-1{bottom:40px;left:-30px}
+.hero-card.card-2{top:40px;right:-30px}
+.hero-card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.card-1 .hero-card-icon{background:#e8f4fd;color:var(--blue)}
+.card-2 .hero-card-icon{background:#e8fdf9;color:var(--teal)}
+.hero-card-text strong{display:block;font-size:.95rem;color:var(--navy);font-weight:600}
+.hero-card-text span{font-size:.8rem;color:var(--gray)}
+
+/* ===== QUICK INFO ===== */
+#quick-info{background:var(--navy);padding:0}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.quick-item{padding:32px 28px;border-right:1px solid rgba(255,255,255,.08);display:flex;align-items:flex-start;gap:16px;transition:var(--transition)}
+.quick-item:last-child{border-right:none}
+.quick-item:hover{background:rgba(255,255,255,.04)}
+.quick-icon{width:48px;height:48px;background:rgba(59,158,221,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--sky);font-size:1.2rem;flex-shrink:0}
+.quick-label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+.quick-value{font-size:.95rem;font-weight:600;color:#fff;margin-bottom:2px}
+.quick-sub{font-size:.8rem;color:rgba(255,255,255,.5)}
+
+/* ===== ABOUT ===== */
+#about{background:var(--white)}
+.about-content{padding-right:20px}
+.about-features{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-feat{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--pale);border-radius:12px;border:1px solid var(--border)}
+.about-feat-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem;flex-shrink:0}
+.about-feat strong{display:block;font-size:.9rem;font-weight:600;color:var(--navy);margin-bottom:2px}
+.about-feat p{font-size:.82rem;color:var(--gray);line-height:1.5}
+.about-visual{position:relative}
+.about-img-main{border-radius:20px;overflow:hidden;box-shadow:var(--shadow2);background:linear-gradient(135deg,#dbeeff,#c8eefc);height:420px;display:flex;align-items:center;justify-content:center;color:rgba(26,111,206,.2);font-size:8rem}
+.about-img-badge{position:absolute;bottom:28px;left:-24px;background:var(--white);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow2);display:flex;align-items:center;gap:14px;max-width:220px}
+.about-img-badge .num{font-family:var(--font-h);font-size:2rem;font-weight:700;color:var(--blue);line-height:1}
+.about-img-badge p{font-size:.82rem;color:var(--gray);line-height:1.4}
+
+/* ===== SERVICES ===== */
+#services{background:var(--pale)}
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:gap}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.service-card{background:var(--white);border-radius:var(--radius);padding:28px 24px;border:1px solid var(--border);transition:var(--transition);cursor:default;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--blue),var(--teal));transform:scaleX(0);transform-origin:left;transition:var(--transition)}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow2);border-color:transparent}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+.si-blue{background:#dbeeff;color:var(--blue)}
+.si-teal{background:#d8f8f9;color:var(--teal)}
+.si-red{background:#ffe5e5;color:var(--red)}
+.si-green{background:#e2f9ee;color:#16a34a}
+.si-purple{background:#ede9fe;color:#7c3aed}
+.si-orange{background:#fff4e5;color:#d97706}
+.service-card h3{font-family:var(--font-h);font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:8px}
+.service-card p{font-size:.85rem;color:var(--gray);line-height:1.6}
+.service-card .learn{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.83rem;font-weight:600;color:var(--blue);opacity:0;transform:translateY(4px);transition:var(--transition)}
+.service-card:hover .learn{opacity:1;transform:none}
+
+/* ===== EMERGENCY ===== */
+#emergency{background:linear-gradient(135deg,#c0392b 0%,#e03e3e 40%,#c0392b 100%);padding:80px 0;position:relative;overflow:hidden}
+#emergency::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.emerg-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+.emerg-content h2{font-family:var(--font-h);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:#fff;margin-bottom:16px}
+.emerg-content p{color:rgba(255,255,255,.85);line-height:1.8;margin-bottom:28px;font-size:1rem}
+.emerg-features{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.emerg-feat{display:flex;align-items:center;gap:12px;color:#fff}
+.emerg-feat i{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.emerg-btns{display:flex;gap:14px;flex-wrap:wrap}
+.emerg-phone{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.emerg-pulse{width:90px;height:90px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;position:relative;animation:ringPulse 2s infinite}
+.emerg-phone h3{color:#fff;font-family:var(--font-h);font-size:1.1rem}
+.emerg-num{font-size:2.2rem;font-weight:700;color:#fff;letter-spacing:.02em}
+.emerg-phone p{color:rgba(255,255,255,.7);font-size:.85rem}
+
+/* ===== DOCTORS ===== */
+#doctors{background:var(--white)}
+.doctors-head{text-align:center;margin-bottom:48px}
+.doctors-head .section-sub{margin:0 auto}
+.doctors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.doctor-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:var(--transition)}
+.doctor-card:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+.doctor-img{height:200px;background:linear-gradient(135deg,var(--light),#c8e8f8);display:flex;align-items:center;justify-content:center;font-size:4.5rem;color:rgba(26,111,206,.25);position:relative;overflow:hidden}
+.doctor-img img{width:100%;height:100%;object-fit:cover}
+.doctor-badge{position:absolute;top:12px;right:12px;background:var(--white);border-radius:20px;padding:4px 10px;font-size:.73rem;font-weight:600;color:var(--blue)}
+.doctor-info{padding:20px}
+.doctor-info h3{font-family:var(--font-h);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.doctor-spec{font-size:.83rem;color:var(--blue);font-weight:600;margin-bottom:8px}
+.doctor-meta{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.doctor-meta span{font-size:.8rem;color:var(--gray);display:flex;align-items:center;gap:6px}
+.doctor-meta i{color:var(--sky);width:14px}
+.doctor-timing{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--pale);border-radius:8px;font-size:.78rem;color:var(--gray)}
+.doctor-timing i{color:var(--teal)}
+
+/* ===== APPOINTMENT ===== */
+#appointment{background:var(--pale)}
+.appt-inner{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}
+.appt-info h2{font-family:var(--font-h);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;color:var(--navy);margin-bottom:14px}
+.appt-info p{color:var(--gray);line-height:1.8;margin-bottom:28px}
+.appt-perks{display:flex;flex-direction:column;gap:14px}
+.appt-perk{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text)}
+.appt-perk i{width:32px;height:32px;background:var(--light);color:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.appt-form{background:var(--white);border-radius:20px;padding:36px;box-shadow:var(--shadow)}
+.appt-form h3{font-family:var(--font-h);font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.form-group label{font-size:.83rem;font-weight:600;color:var(--navy)}
+.form-group input,
+.form-group select,
+.form-group textarea{padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:.9rem;color:var(--text);background:var(--pale);transition:var(--transition);outline:none}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(26,111,206,.08)}
+.form-group textarea{resize:vertical;min-height:90px}
+.appt-form .btn-primary{width:100%;justify-content:center;padding:16px;font-size:1rem}
+
+/* ===== PROCESS ===== */
+#process{background:var(--white);overflow:hidden}
+.process-head{text-align:center;margin-bottom:56px}
+.process-head .section-sub{margin:0 auto}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.process-steps::before{content:'';position:absolute;top:44px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:0}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative;z-index:1}
+.step-num{width:88px;height:88px;background:var(--white);border:3px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:1.6rem;font-weight:700;color:var(--blue);margin-bottom:20px;transition:var(--transition);box-shadow:var(--shadow)}
+.step:hover .step-num{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-color:transparent;transform:scale(1.05)}
+.step h3{font-family:var(--font-h);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step p{font-size:.83rem;color:var(--gray);line-height:1.6}
+
+/* ===== TESTIMONIALS ===== */
+#testimonials{background:var(--pale)}
+.testi-head{text-align:center;margin-bottom:48px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{background:var(--white);border-radius:var(--radius);padding:28px;border:1px solid var(--border);position:relative;transition:var(--transition)}
+.testi-card:hover{box-shadow:var(--shadow2);transform:translateY(-4px)}
+.testi-quote{font-size:2rem;color:var(--light);line-height:1;margin-bottom:12px}
+.testi-text{font-size:.9rem;color:var(--gray);line-height:1.8;margin-bottom:20px;font-style:italic}
+.testi-stars{color:#f59e0b;margin-bottom:16px;font-size:.85rem}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;flex-shrink:0}
+.testi-author strong{display:block;font-size:.88rem;font-weight:600;color:var(--navy)}
+.testi-author span{font-size:.78rem;color:var(--gray)}
+
+/* ===== FAQ ===== */
+#faq{background:var(--white)}
+.faq-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1.5px solid var(--border);border-radius:12px;overflow:hidden;transition:var(--transition)}
+.faq-item.open{border-color:var(--blue);box-shadow:0 4px 16px rgba(26,111,206,.08)}
+.faq-q{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:.92rem;color:var(--navy);gap:12px}
+.faq-q i{transition:var(--transition);color:var(--blue);flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;font-size:.88rem;color:var(--gray);line-height:1.7;padding:0 20px}
+.faq-item.open .faq-a{max-height:200px;padding:0 20px 18px}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--pale)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact-info h2{font-family:var(--font-h);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;color:var(--navy);margin-bottom:12px}
+.contact-info p{color:var(--gray);line-height:1.8;margin-bottom:28px}
+.contact-details{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.c-detail{display:flex;align-items:flex-start;gap:14px}
+.c-detail-icon{width:44px;height:44px;background:var(--light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:1rem;flex-shrink:0}
+.c-detail strong{display:block;font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:2px}
+.c-detail span{font-size:.88rem;color:var(--gray)}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap}
+.map-wrap{border-radius:16px;overflow:hidden;height:200px;background:linear-gradient(135deg,var(--light),#c8e8f8);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:3rem;margin-top:24px;border:1px solid var(--border)}
+.contact-form-box{background:var(--white);border-radius:20px;padding:36px;box-shadow:var(--shadow)}
+.contact-form-box h3{font-family:var(--font-h);font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:24px}
+.contact-form-box .btn-primary{width:100%;justify-content:center}
+
+/* ===== FOOTER ===== */
+#footer{background:var(--navy);padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .logo{margin-bottom:16px}
+.footer-brand p{color:rgba(255,255,255,.55);font-size:.88rem;line-height:1.7;max-width:280px;margin-bottom:20px}
+.footer-social{display:flex;gap:10px}
+.social-btn{width:38px;height:38px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:.9rem;transition:var(--transition)}
+.social-btn:hover{background:var(--blue);color:#fff}
+.footer-col h4{color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;margin-bottom:18px}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{color:rgba(255,255,255,.5);font-size:.87rem;transition:var(--transition)}
+.footer-col ul li a:hover{color:#fff}
+.footer-emergency{background:rgba(224,62,62,.15);border:1px solid rgba(224,62,62,.3);border-radius:12px;padding:18px;margin-top:8px}
+.footer-emergency p{color:rgba(255,255,255,.7);font-size:.82rem;margin-bottom:8px}
+.footer-emergency strong{color:#fff;font-size:1.1rem;display:block}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0;color:rgba(255,255,255,.35);font-size:.82rem}
+
+/* ===== FLOATING BUTTONS ===== */
+.float-btns{position:fixed;bottom:28px;right:24px;display:flex;flex-direction:column;gap:12px;z-index:900}
+.float-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.2);transition:var(--transition);position:relative}
+.float-btn:hover{transform:scale(1.1)}
+.float-wa{background:#25d366}
+.float-call{background:var(--blue)}
+.float-top{background:var(--navy);opacity:0;pointer-events:none;transition:var(--transition)}
+.float-top.visible{opacity:1;pointer-events:auto}
+.float-tooltip{position:absolute;right:66px;background:var(--navy);color:#fff;font-size:.75rem;font-weight:600;white-space:nowrap;padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:var(--transition)}
+.float-btn:hover .float-tooltip{opacity:1}
+
+/* ===== POPUP ===== */
+.popup-overlay{position:fixed;inset:0;background:rgba(10,37,64,.6);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:var(--transition)}
+.popup-overlay.active{opacity:1;pointer-events:auto}
+.popup{background:#fff;border-radius:24px;padding:48px 40px;text-align:center;max-width:420px;width:90%;transform:scale(.9);transition:var(--transition)}
+.popup-overlay.active .popup{transform:scale(1)}
+.popup-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;margin:0 auto 20px}
+.popup h2{font-family:var(--font-h);font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+.popup p{color:var(--gray);line-height:1.7;margin-bottom:24px}
+.popup-close{background:var(--blue);color:#fff;padding:12px 32px;border-radius:50px;font-weight:600}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.3)}50%{box-shadow:0 0 0 20px rgba(255,255,255,0)}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(3,1fr)}
+  .doctors-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-emergency{display:none}
+  .hamburger{display:flex}
+  .hero-inner,.grid-2,.appt-inner,.faq-inner,.contact-inner,.emerg-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .quick-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .doctors-grid{grid-template-columns:1fr 1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .section-pad{padding:60px 0}
+  .about-features{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .stat-num{font-size:1.4rem}
+}
+@media(max-width:480px){
+  .quick-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .doctors-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .about-img-badge{left:0;bottom:16px}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <div class="logo-icon"><i class="fas fa-heartbeat"></i></div>
+        <span class="logo-text">Prime<span>Care</span> Health</span>
+      </a>
+      <div class="nav-links">
+        <a href="#hero" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointment">Appointment</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-emergency">
+        <a href="tel:+911800000000" class="btn btn-outline btn-sm"><i class="fas fa-phone-alt"></i> Call Now</a>
+        <a href="#emergency" class="btn btn-red"><i class="fas fa-ambulance"></i> Emergency</a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#doctors" onclick="toggleMenu()">Doctors</a>
+  <a href="#appointment" onclick="toggleMenu()">Appointment</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#emergency" onclick="toggleMenu()" style="color:var(--red)"><i class="fas fa-ambulance"></i> Emergency</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg-decor hero-bg-decor-1"></div>
+  <div class="hero-bg-decor hero-bg-decor-2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="dot"></span>
+          Trusted Healthcare Since 2005
+        </div>
+        <h1 class="hero-title">Your Health,<br/><span>Our Priority</span></h1>
+        <p class="hero-desc">PrimeCare Health delivers compassionate, world-class medical care with experienced specialists, modern facilities, and a patient-first approach — all under one roof.</p>
+        <div class="hero-btns">
+          <a href="#appointment" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+          <a href="#emergency" class="btn btn-red"><i class="fas fa-ambulance"></i> Emergency Help</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact Now</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">50<span>+</span></div>
+            <div class="stat-label">Specialist Doctors</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">20<span>k+</span></div>
+            <div class="stat-label">Patients Treated</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">18<span>+</span></div>
+            <div class="stat-label">Years of Care</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <i class="fas fa-hospital-user hero-img-placeholder"></i>
+        </div>
+        <div class="hero-card card-1">
+          <div class="hero-card-icon"><i class="fas fa-user-md"></i></div>
+          <div class="hero-card-text">
+            <strong>Expert Doctors</strong>
+            <span>50+ Specialists on call</span>
+          </div>
+        </div>
+        <div class="hero-card card-2">
+          <div class="hero-card-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="hero-card-text">
+            <strong>24/7 Emergency</strong>
+            <span>Always available for you</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUICK INFO ===== -->
+<section id="quick-info">
+  <div class="quick-grid container" style="max-width:100%;padding:0">
+    <div class="quick-item">
+      <div class="quick-icon"><i class="fas fa-clock"></i></div>
+      <div>
+        <div class="quick-label">Clinic Hours</div>
+        <div class="quick-value">Mon–Sat: 8 AM – 9 PM</div>
+        <div class="quick-sub">Sunday: 9 AM – 2 PM</div>
+      </div>
+    </div>
+    <div class="quick-item">
+      <div class="quick-icon"><i class="fas fa-ambulance"></i></div>
+      <div>
+        <div class="quick-label">Emergency</div>
+        <div class="quick-value">24/7 Available</div>
+        <div class="quick-sub">Round-the-clock care</div>
+      </div>
+    </div>
+    <div class="quick-item">
+      <div class="quick-icon"><i class="fas fa-phone-alt"></i></div>
+      <div>
+        <div class="quick-label">Phone / WhatsApp</div>
+        <div class="quick-value">+91 1800-000-0000</div>
+        <div class="quick-sub">+91 98765-43210</div>
+      </div>
+    </div>
+    <div class="quick-item">
+      <div class="quick-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div>
+        <div class="quick-label">Address</div>
+        <div class="quick-value">12, MedCity Complex</div>
+        <div class="quick-sub">New Delhi – 110001</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="grid-2">
+      <div class="about-content reveal">
+        <div class="badge"><i class="fas fa-heart"></i> About PrimeCare Health</div>
+        <h2 class="section-title">Why Thousands Trust Us With Their Health</h2>
+        <p class="section-sub" style="max-width:100%">Founded in 2005, PrimeCare Health is a premier multi-specialty clinic committed to delivering evidence-based, compassionate care. We combine cutting-edge medical technology with a human touch to ensure every patient feels heard, respected, and healed.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="about-feat-icon"><i class="fas fa-user-md"></i></div>
+            <div>
+              <strong>Experienced Doctors</strong>
+              <p>Over 50 board-certified specialists with decades of combined expertise.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon"><i class="fas fa-microscope"></i></div>
+            <div>
+              <strong>Modern Technology</strong>
+              <p>State-of-the-art diagnostics and treatment equipment for accurate results.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon"><i class="fas fa-hands-helping"></i></div>
+            <div>
+              <strong>Patient-First Care</strong>
+              <p>Personalised treatment plans tailored to each patient's unique needs.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon"><i class="fas fa-certificate"></i></div>
+            <div>
+              <strong>Accredited Facility</strong>
+              <p>NABH-accredited clinic meeting the highest quality and safety standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-img-main">
+          <i class="fas fa-hospital"></i>
+        </div>
+        <div class="about-img-badge">
+          <div class="num">20k<span style="font-size:1rem;color:var(--teal)">+</span></div>
+          <p>Patients successfully treated since 2005</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div class="services-head">
+      <div>
+        <div class="badge"><i class="fas fa-stethoscope"></i> Our Services</div>
+        <h2 class="section-title">Comprehensive Medical Services</h2>
+        <p class="section-sub">From routine check-ups to advanced specialty care — we offer a full spectrum of healthcare services under one roof.</p>
+      </div>
+      <a href="#appointment" class="btn btn-primary" style="flex-shrink:0"><i class="fas fa-calendar-check"></i> Book Now</a>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon si-blue"><i class="fas fa-stethoscope"></i></div>
+        <h3>General Checkup</h3>
+        <p>Comprehensive annual health assessments and preventive screenings for adults and seniors.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-teal"><i class="fas fa-tooth"></i></div>
+        <h3>Dental Care</h3>
+        <p>Full-service dental treatments including cleanings, braces, implants, and oral surgery.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-red"><i class="fas fa-heartbeat"></i></div>
+        <h3>Cardiology</h3>
+        <p>Advanced heart care with ECG, echocardiography, and interventional cardiology services.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-purple"><i class="fas fa-bone"></i></div>
+        <h3>Orthopedics</h3>
+        <p>Expert bone, joint, and muscle treatments including physio and joint replacement.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-green"><i class="fas fa-baby"></i></div>
+        <h3>Pediatrics</h3>
+        <p>Specialised child healthcare from newborns to teens — vaccinations, growth monitoring & more.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-red"><i class="fas fa-ambulance"></i></div>
+        <h3>Emergency Care</h3>
+        <p>24/7 emergency medical response with a fully equipped trauma and resuscitation bay.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-orange"><i class="fas fa-spa"></i></div>
+        <h3>Skin Treatment</h3>
+        <p>Dermatology consultations, cosmetic procedures, laser therapy, and skin disease treatment.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-teal"><i class="fas fa-flask"></i></div>
+        <h3>Laboratory Tests</h3>
+        <p>In-house diagnostic lab with 500+ tests, same-day reports, and home sample collection.</p>
+        <span class="learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EMERGENCY ===== -->
+<section id="emergency">
+  <div class="container">
+    <div class="emerg-inner">
+      <div class="emerg-content reveal">
+        <div class="badge" style="background:rgba(255,255,255,.15);color:#fff"><i class="fas fa-exclamation-circle"></i> Emergency Services</div>
+        <h2>We're Here 24/7 For Your Emergency</h2>
+        <p>Medical emergencies don't wait for business hours — and neither do we. Our fully staffed emergency team is ready to respond immediately, any time of the day or night.</p>
+        <div class="emerg-features">
+          <div class="emerg-feat"><i class="fas fa-clock"></i> <span>Round-the-clock emergency consultation</span></div>
+          <div class="emerg-feat"><i class="fas fa-ambulance"></i> <span>Ambulance dispatch within minutes</span></div>
+          <div class="emerg-feat"><i class="fas fa-user-md"></i> <span>Specialist doctors on standby always</span></div>
+          <div class="emerg-feat"><i class="fas fa-procedures"></i> <span>Fully equipped trauma & ICU facility</span></div>
+        </div>
+        <div class="emerg-btns">
+          <a href="tel:+911800000000" class="btn btn-white"><i class="fas fa-phone-alt"></i> Call Emergency</a>
+          <a href="#appointment" class="btn btn-outline" style="border-color:rgba(255,255,255,.4);color:#fff"><i class="fas fa-calendar-alt"></i> Immediate Booking</a>
+        </div>
+      </div>
+      <div class="emerg-phone reveal">
+        <div class="emerg-pulse"><i class="fas fa-phone-volume"></i></div>
+        <h3>Emergency Hotline</h3>
+        <div class="emerg-num">1800-000-0000</div>
+        <p>Toll-free · Available 24 hours · 7 days a week</p>
+        <a href="tel:+911800000000" class="btn btn-white" style="margin-top:8px"><i class="fas fa-phone-alt"></i> Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCTORS ===== -->
+<section id="doctors" class="section-pad">
+  <div class="container">
+    <div class="doctors-head reveal">
+      <div class="badge"><i class="fas fa-user-md"></i> Our Specialists</div>
+      <h2 class="section-title">Meet Our Expert Doctors</h2>
+      <p class="section-sub">Our team of highly qualified, board-certified physicians brings decades of experience across diverse medical specialties.</p>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-card reveal">
+        <div class="doctor-img"><i class="fas fa-user-md"></i><span class="doctor-badge">Cardiologist</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Arjun Mehra</h3>
+          <div class="doctor-spec">Senior Cardiologist</div>
+          <div class="doctor-meta">
+            <span><i class="fas fa-graduation-cap"></i> MBBS, MD – Cardiology</span>
+            <span><i class="fas fa-briefcase"></i> 18 Years Experience</span>
+          </div>
+          <div class="doctor-timing"><i class="fas fa-clock"></i> Mon–Fri: 10 AM – 5 PM</div>
+        </div>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-img" style="background:linear-gradient(135deg,#d8f8f9,#c0eef0)"><i class="fas fa-user-md"></i><span class="doctor-badge">Pediatrician</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Priya Sharma</h3>
+          <div class="doctor-spec">Head of Pediatrics</div>
+          <div class="doctor-meta">
+            <span><i class="fas fa-graduation-cap"></i> MBBS, MD – Pediatrics</span>
+            <span><i class="fas fa-briefcase"></i> 14 Years Experience</span>
+          </div>
+          <div class="doctor-timing"><i class="fas fa-clock"></i> Mon–Sat: 9 AM – 3 PM</div>
+        </div>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-img" style="background:linear-gradient(135deg,#ede9fe,#ddd4fc)"><i class="fas fa-user-md"></i><span class="doctor-badge">Orthopedic</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Rahul Verma</h3>
+          <div class="doctor-spec">Orthopedic Surgeon</div>
+          <div class="doctor-meta">
+            <span><i class="fas fa-graduation-cap"></i> MBBS, MS – Orthopaedics</span>
+            <span><i class="fas fa-briefcase"></i> 22 Years Experience</span>
+          </div>
+          <div class="doctor-timing"><i class="fas fa-clock"></i> Tue–Sat: 11 AM – 6 PM</div>
+        </div>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-img" style="background:linear-gradient(135deg,#fff4e5,#ffe9c8)"><i class="fas fa-user-md"></i><span class="doctor-badge">Dermatologist</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Sneha Kapoor</h3>
+          <div class="doctor-spec">Dermatologist & Cosmetologist</div>
+          <div class="doctor-meta">
+            <span><i class="fas fa-graduation-cap"></i> MBBS, DVD – Dermatology</span>
+            <span><i class="fas fa-briefcase"></i> 11 Years Experience</span>
+          </div>
+          <div class="doctor-timing"><i class="fas fa-clock"></i> Wed–Sun: 10 AM – 4 PM</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="#appointment" class="btn btn-outline"><i class="fas fa-calendar-check"></i> Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPOINTMENT ===== -->
+<section id="appointment" class="section-pad">
+  <div class="container">
+    <div class="appt-inner">
+      <div class="appt-info reveal">
+        <div class="badge"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+        <h2>Schedule Your Visit in Minutes</h2>
+        <p>Booking an appointment at PrimeCare Health is quick and easy. Fill in the form and our team will confirm your slot within 2 hours.</p>
+        <div class="appt-perks">
+          <div class="appt-perk"><i class="fas fa-check-circle"></i> Choose your preferred doctor and department</div>
+          <div class="appt-perk"><i class="fas fa-check-circle"></i> Flexible appointment slots — morning & evening</div>
+          <div class="appt-perk"><i class="fas fa-check-circle"></i> Instant SMS & email confirmation</div>
+          <div class="appt-perk"><i class="fas fa-check-circle"></i> Easy rescheduling & cancellation</div>
+          <div class="appt-perk"><i class="fas fa-check-circle"></i> Walk-ins welcome during clinic hours</div>
+        </div>
+      </div>
+      <div class="appt-form reveal">
+        <h3><i class="fas fa-clipboard-list" style="color:var(--blue);margin-right:8px"></i>Appointment Form</h3>
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Your full name" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Department *</label>
+              <select required>
+                <option value="">Select Department</option>
+                <option>General Medicine</option>
+                <option>Cardiology</option>
+                <option>Dental Care</option>
+                <option>Orthopedics</option>
+                <option>Pediatrics</option>
+                <option>Dermatology</option>
+                <option>Emergency Care</option>
+                <option>Laboratory</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Select Doctor</label>
+              <select>
+                <option value="">Any Available</option>
+                <option>Dr. Arjun Mehra</option>
+                <option>Dr. Priya Sharma</option>
+                <option>Dr. Rahul Verma</option>
+                <option>Dr. Sneha Kapoor</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date *</label>
+              <input type="date" required/>
+            </div>
+            <div class="form-group">
+              <label>Preferred Time *</label>
+              <select required>
+                <option value="">Select Time Slot</option>
+                <option>8:00 AM – 9:00 AM</option>
+                <option>9:00 AM – 10:00 AM</option>
+                <option>10:00 AM – 11:00 AM</option>
+                <option>11:00 AM – 12:00 PM</option>
+                <option>2:00 PM – 3:00 PM</option>
+                <option>4:00 PM – 5:00 PM</option>
+                <option>6:00 PM – 7:00 PM</option>
+                <option>7:00 PM – 8:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message / Symptoms</label>
+            <textarea placeholder="Briefly describe your concern or symptoms..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Confirm Appointment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process" class="section-pad">
+  <div class="container">
+    <div class="process-head reveal">
+      <div class="badge"><i class="fas fa-route"></i> Patient Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Getting care at PrimeCare Health is simple and seamless — from booking to discharge.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Book Appointment</h3>
+        <p>Call, WhatsApp, or use our online form to schedule at your convenience.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Visit & Register</h3>
+        <p>Arrive at the clinic, check in at reception, and complete your registration.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Consultation</h3>
+        <p>Meet your specialist for a thorough examination and personalised diagnosis.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Treatment & Follow-up</h3>
+        <p>Receive your treatment plan, prescriptions, and scheduled follow-up care.</p>
+      </div>
+    </div>
+    <div style="margin-top:60px;background:var(--pale);border-radius:20px;padding:36px;border:1px solid var(--border)" class="reveal">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px" class="process-two-col">
+        <div>
+          <h3 style="font-family:var(--font-h);font-size:1.2rem;color:var(--navy);margin-bottom:12px"><i class="fas fa-user-check" style="color:var(--blue);margin-right:8px"></i>Regular Consultation</h3>
+          <p style="color:var(--gray);font-size:.9rem;line-height:1.8">Regular consultations involve booking in advance, arriving at the scheduled time, brief vitals assessment by a nurse, followed by a 15–30 minute doctor consultation. Lab tests or imaging may be prescribed as needed.</p>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-h);font-size:1.2rem;color:var(--red);margin-bottom:12px"><i class="fas fa-ambulance" style="margin-right:8px"></i>Emergency Process</h3>
+          <p style="color:var(--gray);font-size:.9rem;line-height:1.8">Emergency patients receive immediate triage upon arrival. Our on-duty emergency physician assesses the situation within minutes, stabilises the patient, and coordinates specialist intervention or ICU care as required — no appointment needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="testi-head reveal">
+      <div class="badge"><i class="fas fa-star"></i> Patient Testimonials</div>
+      <h2 class="section-title">What Our Patients Say</h2>
+      <p class="section-sub" style="margin:0 auto">Real stories from people whose lives we've touched — because health is personal.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+        <p class="testi-text">Dr. Arjun Mehra was incredibly thorough and patient with my cardiac concerns. The entire process from booking to discharge was smooth. I felt genuinely cared for — not just another patient.</p>
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div>
+            <strong>Rajan Kumar</strong>
+            <span>Cardiac Patient, Delhi</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+        <p class="testi-text">Brought my 3-year-old during a late-night emergency — the team responded immediately, Dr. Priya was calm and reassuring. Outstanding pediatric care. We won't go anywhere else.</p>
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--teal),#0a8f94)">AM</div>
+          <div>
+            <strong>Anita Malhotra</strong>
+            <span>Mother of Patient, Noida</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+        <p class="testi-text">After my knee replacement by Dr. Rahul Verma, I was back to walking normally within 8 weeks. The post-surgery physiotherapy support was exceptional. Highly recommend PrimeCare!</p>
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">SP</div>
+          <div>
+            <strong>Suresh Pandey</strong>
+            <span>Orthopedic Patient, Gurgaon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="section-pad">
+  <div class="container">
+    <div class="faq-inner">
+      <div class="reveal">
+        <div class="badge"><i class="fas fa-question-circle"></i> FAQ</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Have a question? We've got answers to the most common queries from our patients.</p>
+        <div style="margin-top:28px;padding:24px;background:var(--light);border-radius:16px;border:1px solid var(--border)">
+          <p style="font-size:.9rem;color:var(--navy);font-weight:600;margin-bottom:6px"><i class="fas fa-headset" style="color:var(--blue);margin-right:8px"></i>Still have questions?</p>
+          <p style="font-size:.85rem;color:var(--gray);margin-bottom:14px">Our support team is happy to help you anytime.</p>
+          <a href="#contact" class="btn btn-primary" style="padding:10px 20px;font-size:.87rem"><i class="fas fa-envelope"></i> Contact Support</a>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">How do I book an appointment? <i class="fas fa-plus"></i></div>
+          <div class="faq-a">You can book online via our form, call us at +91 1800-000-0000, or WhatsApp +91 98765-43210. We'll confirm your slot within 2 hours.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Is emergency care available at night? <i class="fas fa-plus"></i></div>
+          <div class="faq-a">Yes, our emergency department operates 24 hours a day, 7 days a week, 365 days a year — including all public holidays. No appointment needed for emergencies.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">How long is a typical consultation? <i class="fas fa-plus"></i></div>
+          <div class="faq-a">A standard consultation takes 15–30 minutes. Complex cases or multi-specialty consultations may take longer. We never rush your care.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What are the clinic timings? <i class="fas fa-plus"></i></div>
+          <div class="faq-a">Monday to Saturday: 8:00 AM – 9:00 PM. Sunday: 9:00 AM – 2:00 PM. Emergency services are available 24/7 regardless of regular hours.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Do you accept health insurance? <i class="fas fa-plus"></i></div>
+          <div class="faq-a">Yes, we accept most major health insurance providers and TPA cards. Please bring your insurance card and ID. Our billing desk will assist you with claims.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Can I get lab test results online? <i class="fas fa-plus"></i></div>
+          <div class="faq-a">Yes! Most lab results are available online via your patient portal within 24 hours. Urgent reports are communicated directly by phone or WhatsApp.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">How can I cancel or reschedule an appointment? <i class="fas fa-plus"></i></div>
+          <div class="faq-a">Call or WhatsApp us at least 2 hours before your appointment time. We'll reschedule without any cancellation fee and accommodate your preferred slot.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="badge"><i class="fas fa-envelope"></i> Contact Us</div>
+        <h2 class="contact-info">Get in Touch</h2>
+        <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;color:var(--navy);margin-bottom:12px">We're Here to Help You</h2>
+        <p style="color:var(--gray);line-height:1.8;margin-bottom:28px">Reach out to us for appointments, general enquiries, second opinions, or any medical support you need. Our team responds within 2 hours.</p>
+        <div class="contact-details">
+          <div class="c-detail">
+            <div class="c-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>Address</strong>
+              <span>12, MedCity Complex, Connaught Place, New Delhi – 110001</span>
+            </div>
+          </div>
+          <div class="c-detail">
+            <div class="c-detail-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <strong>Phone</strong>
+              <span>+91 1800-000-0000 (Toll Free)</span>
+            </div>
+          </div>
+          <div class="c-detail">
+            <div class="c-detail-icon" style="background:#e8fdf3;color:#25d366"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>+91 98765-43210</span>
+            </div>
+          </div>
+          <div class="c-detail">
+            <div class="c-detail-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <span>hello@primecarehealth.in</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a href="tel:+911800000000" class="btn btn-primary"><i class="fas fa-phone-alt"></i> Call Now</a>
+          <a href="https://wa.me/919876543210" class="btn btn-outline" style="border-color:#25d366;color:#25d366"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+        <div class="map-wrap"><i class="fas fa-map-marked-alt"></i></div>
+      </div>
+      <div class="contact-form-box reveal">
+        <h3><i class="fas fa-paper-plane" style="color:var(--blue);margin-right:8px"></i>Send us a Message</h3>
+        <form onsubmit="submitContact(event)">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Your full name" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone *</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="you@example.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="How can we help?"/>
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:16px">
+          <div class="logo-icon"><i class="fas fa-heartbeat"></i></div>
+          <span class="logo-text" style="color:#fff">Prime<span style="color:var(--sky)">Care</span> Health</span>
+        </div>
+        <p>Your trusted healthcare partner for over 18 years. Delivering compassionate, world-class medical care to every patient, every day.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#doctors">Our Doctors</a></li>
+          <li><a href="#appointment">Book Appointment</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#services">General Checkup</a></li>
+          <li><a href="#services">Cardiology</a></li>
+          <li><a href="#services">Dental Care</a></li>
+          <li><a href="#services">Orthopedics</a></li>
+          <li><a href="#services">Pediatrics</a></li>
+          <li><a href="#services">Laboratory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Emergency Contact</h4>
+        <div class="footer-emergency">
+          <p>24/7 Emergency Hotline</p>
+          <strong><i class="fas fa-phone-alt"></i> 1800-000-0000</strong>
+        </div>
+        <ul style="margin-top:16px">
+          <li><a href="mailto:hello@primecarehealth.in"><i class="fas fa-envelope" style="margin-right:6px;color:var(--sky)"></i> hello@primecarehealth.in</a></li>
+          <li><a href="https://wa.me/919876543210"><i class="fab fa-whatsapp" style="margin-right:6px;color:#25d366"></i> +91 98765-43210</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PrimeCare Health. All rights reserved.</span>
+      <span>Designed with <i class="fas fa-heart" style="color:var(--red)"></i> for better healthcare</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<div class="float-btns">
+  <button class="float-btn float-top" id="backToTop" onclick="scrollToTop()">
+    <i class="fas fa-chevron-up"></i>
+    <span class="float-tooltip">Back to Top</span>
+  </button>
+  <a href="tel:+911800000000" class="float-btn float-call">
+    <i class="fas fa-phone-alt"></i>
+    <span class="float-tooltip">Call Now</span>
+  </a>
+  <a href="https://wa.me/919876543210" class="float-btn float-wa" target="_blank" rel="noopener">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-tooltip">WhatsApp Us</span>
+  </a>
+</div>
+
+<!-- ===== POPUP ===== -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <div class="popup-icon"><i class="fas fa-check"></i></div>
+    <h2>Appointment Confirmed!</h2>
+    <p>Thank you! Your appointment has been received. Our team will contact you within 2 hours to confirm your slot. See you soon at PrimeCare Health!</p>
+    <button class="popup-close btn" onclick="closePopup()">Done <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<script>
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 300);
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ===== MOBILE MENU =====
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ===== BACK TO TOP =====
+function scrollToTop() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== FAQ =====
+function toggleFaq(el) {
+  const item = el.parentElement;
+  document.querySelectorAll('.faq-item').forEach(i => {
+    if (i !== item) i.classList.remove('open');
+  });
+  item.classList.toggle('open');
+}
+
+// ===== BOOKING FORM =====
+function submitBooking(e) {
+  e.preventDefault();
+  document.getElementById('popup').classList.add('active');
+  e.target.reset();
+}
+function closePopup() {
+  document.getElementById('popup').classList.remove('active');
+}
+document.getElementById('popup').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+
+// ===== CONTACT FORM =====
+function submitContact(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+  btn.style.background = '#16a34a';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// ===== REVEAL ON SCROLL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== SET MIN DATE =====
+const dateInput = document.querySelector('input[type="date"]');
+if (dateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+}
+
+// ===== PROCESS TWO COL responsive =====
+function adjustProcessCols() {
+  const el = document.querySelector('.process-two-col');
+  if (el) el.style.gridTemplateColumns = window.innerWidth < 768 ? '1fr' : '1fr 1fr';
+}
+window.addEventListener('resize', adjustProcessCols);
+adjustProcessCols();
+</script>
+</body>
+</html>
